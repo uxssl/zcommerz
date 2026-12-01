@@ -74,7 +74,7 @@ const icon = { 'stroke-width': 2, 'aria-hidden': 'true' } as const;
           <div class="grp">
             <p class="grp-h" data-bn="পেমেন্ট">Payments</p>
             <ul aria-label="Payments" data-bn-aria-label="পেমেন্ট">
-              <li class="txt">SSLCOMMERZ</li>
+              <li class="gw"><Logo k="sslcommerz" h="16px" label /></li>
               <li class="txt" data-bn="মোবাইল ওয়ালেট">Mobile wallets</li>
               <li class="txt" data-bn="কার্ড">Cards</li>
               <li class="txt">Bangla QR</li>
@@ -232,6 +232,8 @@ const icon = { 'stroke-width': 2, 'aria-hidden': 'true' } as const;
   .works li { display: grid; place-items: center; height: 28px; }
   .works li > :global(*) { filter: grayscale(1) brightness(.45); opacity: .6; transition: filter .25s, opacity .25s; }
   .works li:hover > :global(*) { filter: none; opacity: 1; }
+  /* SSLCOMMERZ, the house gateway, keeps its brand blue: muted, its white-on-blue badge reads as a blank grey pill */
+  .works li.gw > :global(*) { filter: none; opacity: 1; }
   .works li.txt { font-family: var(--font-display); font-weight: 700; font-size: .88rem; letter-spacing: -.01em; color: #5d6474; white-space: nowrap; transition: color .25s; }
   .works li.txt:hover { color: var(--color-ink); }
 
