@@ -74,23 +74,22 @@ const icon = { 'stroke-width': 2, 'aria-hidden': 'true' } as const;
           <div class="grp">
             <p class="grp-h" data-bn="পেমেন্ট">Payments</p>
             <ul aria-label="Payments" data-bn-aria-label="পেমেন্ট">
-              <li class="gw"><Logo k="sslcommerz" h="16px" label /></li>
-              <li class="txt" data-bn="মোবাইল ওয়ালেট">Mobile wallets</li>
-              <li class="txt" data-bn="কার্ড">Cards</li>
-              <li class="txt">Bangla QR</li>
+              <li><Logo k="sslcommerz" h="18px" label /></li>
+              <li class="mk"><Logo k="banglaqr" h="26px" /><span data-bn="বাংলা QR">Bangla QR</span></li>
+              <li class="mk"><Logo k="easywallet" h="20px" /><span>Easy Wallet</span></li>
             </ul>
           </div>
           <div class="grp">
             <p class="grp-h" data-bn="ডেলিভারি">Delivery</p>
             <ul aria-label="Delivery" data-bn-aria-label="ডেলিভারি">
-              <li><Logo k="pathao" h="20px" label /></li>
-              <li><Logo k="ecourier" h="14px" label /></li>
+              <li><Logo k="pathao" h="22px" label /></li>
+              <li><Logo k="ecourier" h="15px" label /></li>
             </ul>
           </div>
           <div class="grp">
             <p class="grp-h" data-bn="সেলস চ্যানেল">Sales channels</p>
             <ul aria-label="Sales channels" data-bn-aria-label="সেলস চ্যানেল">
-              <li><Logo k="daraz" h="17px" label /></li>
+              <li><Logo k="daraz" h="18px" label /></li>
               <li><Logo k="facebook" h="20px" label /></li>
               <li><Logo k="messenger" h="20px" label /></li>
               <li><Logo k="whatsapp" h="20px" label /></li>
@@ -210,7 +209,7 @@ const icon = { 'stroke-width': 2, 'aria-hidden': 'true' } as const;
   }
 
   /* ---------- Proof band: open, no panel, pills, borders or dividers (user: "too much box").
-     Row 1: stats (number beside label). Row 2: partners grouped by job, label inline. ≥1024 both rows share one subgrid so the columns line up. ---------- */
+     Row 1: stats (number beside label). Row 2: partners grouped by job, label inline. ≥1024 each row spreads edge to edge with equal gaps. ---------- */
   .proof { margin: 32px 0 40px; }
   @media (min-width: 768px) { .proof { margin-top: 40px; } }
 
@@ -226,27 +225,38 @@ const icon = { 'stroke-width': 2, 'aria-hidden': 'true' } as const;
   .grp { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; }
   .grp-h { flex-basis: 100%; font-size: .68rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: #9aa1af; white-space: nowrap; }
   :global(:lang(bn)) .grp-h { letter-spacing: 0; text-transform: none; font-size: .8rem; }
-  .grp ul { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; }
+  .grp ul { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 20px; }
 
-  /* no boxes: plain type and logos in one quiet tone; brand colour returns on hover */
-  .works li { display: grid; place-items: center; height: 28px; }
-  .works li > :global(*) { filter: grayscale(1) brightness(.45); opacity: .6; transition: filter .25s, opacity .25s; }
-  .works li:hover > :global(*) { filter: none; opacity: 1; }
-  /* SSLCOMMERZ, the house gateway, keeps its brand blue: muted, its white-on-blue badge reads as a blank grey pill */
-  .works li.gw > :global(*) { filter: none; opacity: 1; }
-  .works li.txt { font-family: var(--font-display); font-weight: 700; font-size: .88rem; letter-spacing: -.01em; color: #5d6474; white-space: nowrap; transition: color .25s; }
-  .works li.txt:hover { color: var(--color-ink); }
+  /* Partner marks (audit, 2026-12-07). One treatment for every group: full colour. Payments had
+     to stay in colour (card-scheme marks must not be greyed or recoloured), and greyed Delivery and
+     Sales logos next to them read as a second, unrelated strip. Every row is 32px tall and each
+     mark is sized by eye to one visual height, about 20px, rather than to one CSS height:
+     solid badges and wide wordmarks go smaller, square marks and icons a little larger. No boxes. */
+  .works li { flex: none; display: grid; place-items: center; height: 32px; } /* never squeezed: logos overlapped when a row ran short */
+  .works li > :global(img) { transition: transform .25s var(--ease-out-expo); }
+  .works li:hover > :global(img) { transform: translateY(-1px); }
+  /* mark + name (Bangla QR, Easy Wallet): the Bangla QR wordmark is unreadable at this size, so
+     the name sits beside the mark; type is a step lighter than the logos so it doesn't outweigh them */
+  .works li.mk { display: flex; align-items: center; gap: 7px; font-family: var(--font-display); font-weight: 600; font-size: .84rem; letter-spacing: -.01em; color: var(--color-ink-2); white-space: nowrap; }
 
+  /* ≥1024 (audit, 2026-12-07): two independent rows, each spread edge to edge with equal space
+     between its items. The stats used to share a column grid with the partner groups; once the
+     Payments group grew wide that put "36+" and "20" ~520px apart but "20" and "7 days" ~250px,
+     and the groups ended up with uneven gaps. */
   @media (min-width: 1024px) {
-    .proof { display: grid; grid-template-columns: auto auto auto; justify-content: space-between; column-gap: 32px; row-gap: 22px; }
-    .stats, .works, .groups { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; }
-    .stats { gap: 0; }
+    .proof { display: grid; row-gap: 22px; }
+    .stats, .groups { display: flex; justify-content: space-between; gap: 32px; }
     .stats > div { flex-direction: row-reverse; justify-content: flex-end; align-items: center; gap: 12px; }
-    .stats dt { max-width: 7.5em; }
+    .stats dt { white-space: nowrap; } /* one line: the stats row has room since it spreads edge to edge (was max-width 7.5em, which broke "Payment / channels") */
     .works, .groups { margin-top: 0; }
-    .grp { flex-wrap: nowrap; }
+    .grp { flex: none; flex-wrap: nowrap; gap: 16px; }
     .grp-h { flex-basis: auto; }
     .grp ul { flex-wrap: nowrap; }
+  }
+  /* 1024–1279: with captions inline the three groups don't fit on one line; captions go above the
+     logos here (as on phones), so every group stays on a single row of logos. */
+  @media (min-width: 1024px) and (max-width: 1279.98px) {
+    .grp { display: grid; justify-items: start; row-gap: 6px; } /* width = its logo row, not caption + logos */
   }
 
 </style>

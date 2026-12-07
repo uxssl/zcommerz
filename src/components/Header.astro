@@ -148,7 +148,7 @@ const links = [
   .lang button[aria-pressed="true"] { color: var(--color-blue); font-weight: 700; }
   .lang button:focus-visible { outline: 2px solid var(--color-blue); outline-offset: 1px; }
   @media (prefers-reduced-motion: reduce) { .lang::before { transition: none; } }
-  .lang button[lang="bn"] { font-family: "Hind Siliguri", sans-serif; font-size: .85rem; }
+  .lang button[lang="bn"] { font-family: "Hind Taka", sans-serif; font-size: .85rem; }
 
   .menu-btn { position: relative; width: 44px; height: 44px; border-radius: 8px; cursor: pointer; }
   @media (min-width: 1024px) { .menu-btn { display: none; } }
@@ -242,11 +242,22 @@ const links = [
       probe.className = a.className;
       probe.style.cssText = 'position:absolute;visibility:hidden;white-space:nowrap;padding:0';
       a.parentElement!.append(probe);
-      const width = (lang: string, text: string) => { probe.setAttribute('lang', lang); probe.textContent = text; return probe.getBoundingClientRect().width; };
+      const width = (lang: string, text: string) => { probe.setAttribute('lang', lang); probe.style.fontFamily = lang === 'bn' ? '"Hind Siliguri", sans-serif' : ''; probe.textContent = text; return probe.getBoundingClientRect().width; };
       const max = Math.ceil(Math.max(width('en', en), width('bn', bn)));
       probe.parentElement!.removeChild(probe);
       a.style.minWidth = `${max}px`;
     });
   }
-  reserveNavWidths();
+  /* Load speed (2026-12-07): measuring needs the Bangla font (~145K), so it no longer runs during page
+     load. It runs once the page has loaded and the browser is idle (desktop, where the nav is shown),
+     or as soon as a visitor reaches for the language toggle, whichever comes first. */
+  let reserved = false;
+  const reserveOnce = () => { if (reserved) return; reserved = true; reserveNavWidths(); };
+  const toggle = header.querySelector('.lang');
+  for (const ev of ['pointerenter', 'focusin', 'touchstart'] as const) toggle?.addEventListener(ev, reserveOnce, { once: true, passive: true });
+  if (matchMedia('(min-width: 1024px)').matches) {
+    const idle = (f: () => void) => ('requestIdleCallback' in window ? requestIdleCallback(f, { timeout: 4000 }) : setTimeout(f, 1500));
+    if (document.readyState === 'complete') idle(reserveOnce);
+    else addEventListener('load', () => idle(reserveOnce), { once: true });
+  }
 </script>

@@ -43,7 +43,7 @@ const navRest = [
 const orders = [
   {
     id: '#1048', ch: 'facebook' as const, who: 'Rumana A.', item: { en: 'Mustard honey ×2', bn: 'সরিষার মধু ×২' },
-    amt: '৳1,300', pay: { en: 'Mobile wallet', bn: 'মোবাইল ওয়ালেট' }, paid: true, ship: 'pathao' as const,
+    amt: '৳1,300', pay: { en: 'Bangla QR', bn: 'বাংলা QR' }, paid: true, ship: 'pathao' as const, // same order the hero checkout pays by Bangla QR
     st: { en: 'New', bn: 'নতুন' }, tone: 'new', act: { en: 'Mark packed', bn: 'প্যাক হয়েছে' },
   },
   {
@@ -81,7 +81,7 @@ const week = [
 ];
 const peak = Math.max(...week.map((w) => w.v));
 const payLines = [
-  { k: null, n: 'Mobile wallets', nbn: 'মোবাইল ওয়ালেট', v: '৳1,300' },
+  { k: null, n: 'Bangla QR', nbn: 'বাংলা QR', v: '৳1,300' },
   { k: null, n: 'Card', nbn: 'কার্ড', v: '৳980' },
   { k: null, n: 'Cash on delivery', nbn: 'ক্যাশ অন ডেলিভারি', v: '৳540' },
 ];

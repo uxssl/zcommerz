@@ -22,16 +22,38 @@ export function initHero() {
   const header = document.querySelector<HTMLElement>('[data-header]');
 
   // The stage's scene order comes from data-scenes; builders are looked up by scene id
-  const tour = createTour(hero, { duration: 4500, builders: heroScenes });
+  // Pace (2026-12-07, "too slow"; "on a phone it seems not to move"): the scenes are written for a
+  // 4.5s slot and play at 1.3x (≈3.5s each, ≈24s per loop). The first play joins the resting
+  // scene (live website) at its theme switch, 1.8s in: the part before it only re-reveals the store
+  // that is already on screen, which read as a still frame, especially on a small phone stage.
+  const tour = createTour(hero, { duration: 4500, builders: heroScenes, speed: 1.3, firstFrom: 1800 });
   if (import.meta.env.DEV) (window as any).__heroTour = tour;
 
   /* ---------- Rotating word: two passes, then it rests on the first word ---------- */
   let rot: gsap.core.Timeline | null = null;
+  // The underline follows the word on screen (audit, 2026-12-07): the words share one grid cell, so
+  // the line used to take the widest word's width and ran ~35px past "sells".
+  const textWidth = (el: HTMLElement) => {
+    const r = document.createRange();
+    r.selectNodeContents(el);
+    return r.getBoundingClientRect().width;
+  };
+  let shown: HTMLElement | null = null;
+  const fitLine = (w: HTMLElement, duration = 0) => {
+    shown = w;
+    const line = h1.querySelector<SVGElement>('.rot-line');
+    if (line) gsap.to(line, { width: textWidth(w), duration, ease: 'expo.inOut', overwrite: true });
+  };
+  // re-measure when the face loads or the title reflows
+  document.fonts?.ready.then(() => shown && fitLine(shown));
+  new ResizeObserver(() => shown && fitLine(shown)).observe(h1);
+
   function startRotator() {
     rot?.kill();
     const words = Array.from(h1.querySelectorAll<HTMLElement>('.rw'));
     gsap.set(words, { yPercent: 125 });
     gsap.set(words[0], { yPercent: 0 });
+    fitLine(words[0]);
     if (prefersReducedMotion()) return;
     rot = gsap.timeline({ delay: 2.6 });
     const passes = words.length * 2;
@@ -40,7 +62,8 @@ export function initHero() {
       const nxt = words[(n + 1) % words.length];
       const at = n * 2.6;
       rot.to(cur, { yPercent: -125, duration: 0.75, ease: 'expo.inOut' }, at)
-        .fromTo(nxt, { yPercent: 125 }, { yPercent: 0, duration: 0.75, ease: 'expo.inOut' }, at);
+        .fromTo(nxt, { yPercent: 125 }, { yPercent: 0, duration: 0.75, ease: 'expo.inOut' }, at)
+        .add(() => fitLine(nxt, 0.75), at);
     }
   }
 
@@ -96,8 +119,8 @@ export function initHero() {
       .fromTo(win, { clipPath: 'inset(0% 0% 0% 100% round 14px)' }, { clipPath: 'inset(0% 0% 0% 0% round 14px)', duration: 1.15, ease: 'expo.inOut', clearProps: 'clipPath' }, 0.6)
       .from(phone, { y: 56, autoAlpha: 0, duration: 1.05 }, 0.95)
       .from(q('proof'), { y: 12, autoAlpha: 0, duration: 0.8 }, 1.3)
-      // 7 the finished frame holds for a beat, then the tour begins (only if in view)
-      .add(() => tour.setReady(), 2.6);
+      // 7 the tour begins as the proof row lands (only if in view); it used to hold 2.6s
+      .add(() => tour.setReady(), 1.7);
 
     return () => rot?.kill();
   });

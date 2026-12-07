@@ -92,13 +92,14 @@ const nextTheme = (stage: HTMLElement) => {
 };
 
 const storeLive: SceneBuilder = ({ q, stage }) => {
+  // the address types itself one character per step (sslorganicbd.zcommerz.com, after the shop name)
+  const chars = q('url')[0]?.textContent?.length || 21;
   return gsap
     .timeline({ paused: true, defaults: { ease: 'power3.out' } })
-    .fromTo(q('url'), { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', duration: 0.8, ease: 'steps(21)' }, 0)
+    .fromTo(q('url'), { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', duration: 0.8, ease: `steps(${chars})` }, 0)
     .from(q('shead'), { autoAlpha: 0, y: 8, duration: 0.5 }, 0.1)
     .from([...q('ban'), ...q('mban')], { autoAlpha: 0, y: 14, duration: 0.6 }, 0.2)
     .from([...q('item'), ...q('mitem')], { autoAlpha: 0, y: 14, stagger: 0.08, duration: 0.5 }, 0.4)
-    .from(q('pay'), { autoAlpha: 0, duration: 0.4 }, 0.8)
     .from(q('live'), { scale: 0.6, autoAlpha: 0, duration: 0.45, ease: 'back.out(2.2)' }, 1)
     // "Switching themes…": three themes forward, and the last one stays for the rest of the loop
     .fromTo(q('hint'), { autoAlpha: 0, y: 8 }, { autoAlpha: 1, y: 0, duration: 0.4 }, 1.9)
@@ -123,18 +124,21 @@ const ordersArrive: SceneBuilder = ({ q }) => {
 };
 
 const payAndDeliver: SceneBuilder = ({ q }) => {
-  const bk = q('pc').filter((p) => p.dataset.pc === 'bk');
+  const pick = q('pc').filter((p) => p.dataset.pc === 'pick'); // Bangla QR
+  const [btn] = q('paid'); // "Pay ৳1,300" → "Payment received"
   const tl = gsap
     .timeline({ paused: true, defaults: { ease: 'power3.out' } })
     .from(q('card'), { autoAlpha: 0, y: 14, duration: 0.6 }, 0)
     .from(q('amt'), { autoAlpha: 0, y: 8, duration: 0.45 }, 0.2)
     .from(q('morder'), { autoAlpha: 0, y: 8, duration: 0.45 }, 0.25)
-    .from(q('pc'), { autoAlpha: 0, y: 8, stagger: 0.06, duration: 0.4 }, 0.35)
-    .from(q('gw'), { autoAlpha: 0, y: 6, duration: 0.4 }, 0.6)
-    .set(bk, { attr: { 'data-on': '1' } }, 1.1)
-    // SSLCOMMERZ processes the payment: the gateway row lights up just before "Payment received"
-    .set(q('gw'), { attr: { 'data-on': '1' } }, 1.35)
-    .from(q('paid'), { autoAlpha: 0, scale: 0.94, duration: 0.45, ease: 'back.out(2)' }, 1.6)
+    .from([...q('pw'), ...q('pc')], { autoAlpha: 0, y: 8, stagger: 0.06, duration: 0.4 }, 0.3)
+    .from([btn, ...q('gw')], { autoAlpha: 0, y: 6, stagger: 0.06, duration: 0.4 }, 0.55)
+    // the customer picks Bangla QR, then presses Pay
+    .set(pick, { attr: { 'data-on': '1' } }, 1.0)
+    .to(btn, { scale: 0.97, duration: 0.1, yoyo: true, repeat: 1, ease: 'power1.inOut' }, 1.3)
+    // SSLCOMMERZ processes it: the secured line turns green as the button becomes "Payment received"
+    .set(q('gw'), { attr: { 'data-on': '1' } }, 1.5)
+    .set(btn, { attr: { 'data-on': '1' } }, 1.6)
     .fromTo(q('tline'), { scaleY: 0 }, { scaleY: 1, duration: 1.8, ease: 'none' }, 2.1);
   q('tli').forEach((li, i) => tl.set(li, { attr: { 'data-on': '1' } }, 2.1 + i * 0.6));
   return tl;

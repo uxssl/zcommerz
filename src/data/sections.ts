@@ -81,7 +81,7 @@ export const storeUi = {
  */
 export const themes = [
   {
-    id: 'grocery', tab: { en: 'Grocery', bn: 'গ্রোসারি' }, name: 'SSL Organic BD', url: 'sslorganic',
+    id: 'grocery', tab: { en: 'Grocery', bn: 'গ্রোসারি' }, name: 'SSL Organic BD', url: 'sslorganicbd',
     style: { en: 'Farm market', bn: 'খামার বাজার' },
     banner: { en: 'Fresh from the farm', bn: 'খামার থেকে সরাসরি' },
     promo: { en: 'Free delivery in Dhaka over ৳1,000', bn: 'ঢাকায় ৳১,০০০-এর বেশি অর্ডারে ফ্রি ডেলিভারি' },

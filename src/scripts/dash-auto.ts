@@ -7,7 +7,7 @@
  * the cursor glides to that view's point of interest [data-dash-poi] and hovers it, then moves
  * to the next sidebar item, presses, a ripple lands, and that view opens.
  * The sidebar itself is not interactive. Plays only while on screen and the tab is visible;
- * mouse hover pauses it. Reduced motion: Orders, still. (No pause button: removed at the user's request.)
+ * mouse hover pauses it. Sped up 2026-12-07 (user: "make this animation faster too"): ~3.3s per view, was ~5.1s. Reduced motion: Orders, still. (No pause button: removed at the user's request.)
  */
 import { gsap, prefersReducedMotion } from './motion';
 
@@ -73,23 +73,23 @@ function initOne(root: HTMLElement) {
 
   function enter(p: HTMLElement, id: View) {
     const ph = p.querySelector('.d-ph');
-    if (ph) gsap.fromTo(ph, { autoAlpha: 0, y: 8 }, { autoAlpha: 1, y: 0, duration: 0.45, ease: 'expo.out', clearProps: 'all' });
+    if (ph) gsap.fromTo(ph, { autoAlpha: 0, y: 8 }, { autoAlpha: 1, y: 0, duration: 0.35, ease: 'expo.out', clearProps: 'all' });
     gsap.fromTo(p.querySelectorAll('[data-trow]'), { autoAlpha: 0, y: 10 },
-      { autoAlpha: 1, y: 0, duration: 0.5, stagger: 0.07, delay: 0.08, ease: 'expo.out', clearProps: 'opacity,visibility,transform', overwrite: true });
+      { autoAlpha: 1, y: 0, duration: 0.4, stagger: 0.05, delay: 0.05, ease: 'expo.out', clearProps: 'opacity,visibility,transform', overwrite: true });
 
     if (id === 'orders') {
       gsap.fromTo(p.querySelectorAll('.st'), { scale: 0.85, autoAlpha: 0 },
-        { scale: 1, autoAlpha: 1, duration: 0.4, stagger: 0.1, delay: 0.35, ease: 'back.out(2.2)', clearProps: 'all' });
+        { scale: 1, autoAlpha: 1, duration: 0.32, stagger: 0.07, delay: 0.22, ease: 'back.out(2.2)', clearProps: 'all' });
     }
     if (id === 'stock') {
       gsap.fromTo(p.querySelectorAll('.meter u'), { scaleX: 0 },
-        { scaleX: 1, transformOrigin: 'left center', duration: 0.9, stagger: 0.1, delay: 0.25, ease: 'power3.out', clearProps: 'transform' });
+        { scaleX: 1, transformOrigin: 'left center', duration: 0.6, stagger: 0.07, delay: 0.15, ease: 'power3.out', clearProps: 'transform' });
       gsap.fromTo(p.querySelectorAll('.low'), { scale: 0.6, autoAlpha: 0 },
-        { scale: 1, autoAlpha: 1, duration: 0.45, delay: 0.95, ease: 'back.out(2.6)', clearProps: 'opacity,visibility,transform' });
+        { scale: 1, autoAlpha: 1, duration: 0.35, delay: 0.6, ease: 'back.out(2.6)', clearProps: 'opacity,visibility,transform' });
     }
     if (id === 'sales') {
       gsap.fromTo(p.querySelectorAll('.cb i'), { scaleY: 0 },
-        { scaleY: 1, duration: 0.8, stagger: 0.06, delay: 0.25, ease: 'power3.out', clearProps: 'transform' });
+        { scaleY: 1, duration: 0.55, stagger: 0.04, delay: 0.15, ease: 'power3.out', clearProps: 'transform' });
       p.querySelectorAll<HTMLElement>('.kpis dd').forEach(countUp);
     }
   }
@@ -103,7 +103,7 @@ function initOne(root: HTMLElement) {
     const target = Number(num.replace(/,/g, ''));
     const c = { v: 0 };
     gsap.to(c, {
-      v: target, duration: 0.9, delay: 0.2, ease: 'power2.out',
+      v: target, duration: 0.65, delay: 0.15, ease: 'power2.out',
       onUpdate: () => { dd.textContent = `${pre}${Math.round(c.v).toLocaleString('en-US')}${post}`; },
       onComplete: () => { dd.textContent = final; },
     });
@@ -123,17 +123,17 @@ function initOne(root: HTMLElement) {
     if (!cursorShown) {
       cursorShown = true;
       tl.set(cur, { ...tipTo(pointIn(panel, 0.78, 0.7)) }, 0)
-        .to(cur, { autoAlpha: 1, duration: 0.4 }, 0.3);
+        .to(cur, { autoAlpha: 1, duration: 0.3 }, 0.15);
     }
 
     // look at the thing worth seeing in this view
     if (poi) {
-      tl.to(cur, { x: () => tipTo(pointIn(poi, 0.55, 0.5)).x, y: () => tipTo(pointIn(poi, 0.55, 0.5)).y, duration: 0.9, ease: 'power2.inOut' }, 1.1)
+      tl.to(cur, { x: () => tipTo(pointIn(poi, 0.55, 0.5)).x, y: () => tipTo(pointIn(poi, 0.55, 0.5)).y, duration: 0.6, ease: 'power2.inOut' }, 0.6)
         .add(() => poi.classList.add('is-hover'))
-        .to({}, { duration: 1.5 })
+        .to({}, { duration: 1 })
         .add(() => poi.classList.remove('is-hover'));
     } else {
-      tl.to({}, { duration: 3.5 }, 1.1);
+      tl.to({}, { duration: 2.2 }, 0.6);
     }
 
     // mobile scroller (horizontal only, never the page): show the item about to be clicked in full,
@@ -148,12 +148,12 @@ function initOne(root: HTMLElement) {
     });
 
     // go to the next sidebar item and click it
-    tl.to(cur, { x: () => tipTo(pointIn(nextItem, 0.42, 0.5)).x, y: () => tipTo(pointIn(nextItem, 0.42, 0.5)).y, duration: 0.85, ease: 'power2.inOut' }, '+=0.3')
+    tl.to(cur, { x: () => tipTo(pointIn(nextItem, 0.42, 0.5)).x, y: () => tipTo(pointIn(nextItem, 0.42, 0.5)).y, duration: 0.6, ease: 'power2.inOut' }, '+=0.15')
       .add(() => nextItem.classList.add('is-hover'))
-      .to(cur, { scale: 0.84, duration: 0.1, ease: 'power2.in', transformOrigin: `${TIP.x}px ${TIP.y}px` }, '+=0.22')
+      .to(cur, { scale: 0.84, duration: 0.1, ease: 'power2.in', transformOrigin: `${TIP.x}px ${TIP.y}px` }, '+=0.12')
       .add(() => {
         const p = pointIn(nextItem, 0.42, 0.5);
-        gsap.fromTo(rip, { x: p.x, y: p.y, scale: 0.2, autoAlpha: 0.9 }, { scale: 2.2, autoAlpha: 0, duration: 0.55, ease: 'power2.out' });
+        gsap.fromTo(rip, { x: p.x, y: p.y, scale: 0.2, autoAlpha: 0.9 }, { scale: 2.2, autoAlpha: 0, duration: 0.45, ease: 'power2.out' });
       })
       .to(cur, { scale: 1, duration: 0.16, ease: 'power2.out' });
 

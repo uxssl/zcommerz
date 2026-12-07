@@ -8,7 +8,9 @@
  *   0  phone = Facebook page   · window = store builds, then the finished store unmasks
  *   1  phone = store on mobile · window = same store, live (theme colours cycle)
  *   2  phone = order alerts    · window = merchant order list
- *   3  phone = Pathao tracking · window = checkout, paid by mobile wallet, secured by SSLCOMMERZ
+ *   3  phone = Pathao tracking · window = checkout, paid by Bangla QR, secured by SSLCOMMERZ
+ *      (Bangla QR is the featured method: first, full width, the one the customer picks; stakeholder
+ *      focus, 2026-12-07. It was mobile wallets before)
  *      (the gateway row was added 2026-11-10 at the user's request; SSLCOMMERZ is named as the
  *      gateway in every payment list, per the branding rule)
  *   4  phone = Daraz shop      · window = same build as scene 0 (shared elements carry data-scene="0 4")
@@ -62,10 +64,10 @@ const hasBuild = buildIds !== '';
       <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
       <span class="nav-glyphs" aria-hidden="true"><ChevronLeft {...icon} /><ChevronRight {...icon} /></span>
       <span class="url-slot">
-        {hasBuild && <span class="url" data-scene={buildIds}><Lock {...icon} /><span>xyzstore.zcommerz.com</span></span>}
-        {has(1) && <span class="url" data-scene="1"><Lock {...icon} /><span data-a="url">xyzstore.zcommerz.com</span></span>}
+        {hasBuild && <span class="url" data-scene={buildIds}><Lock {...icon} /><span>sslorganicbd.zcommerz.com</span></span>}
+        {has(1) && <span class="url" data-scene="1"><Lock {...icon} /><span data-a="url">sslorganicbd.zcommerz.com</span></span>}
         {has(2) && <span class="url" data-scene="2"><Lock {...icon} /><span>merchant.zcommerz.com</span></span>}
-        {has(3) && <span class="url" data-scene="3"><Lock {...icon} /><span>xyzstore.zcommerz.com</span></span>}
+        {has(3) && <span class="url" data-scene="3"><Lock {...icon} /><span>sslorganicbd.zcommerz.com</span></span>}
       </span>
       <span class="live-slot">
         {has(1) && <span class="live" data-scene="1"><span data-a="live"><i></i><span data-bn="লাইভ">Live</span></span></span>}
@@ -91,7 +93,6 @@ const hasBuild = buildIds !== '';
               </div>
             ))}
           </div>
-          <div class="sf-pay"><span class="sk sk-chip"></span><span class="sk sk-chip"></span><span class="sk sk-chip"></span></div>
         </div>
         <div class="sf store built" data-a="built"><Storefront /></div>
       </div></Fragment>)}
@@ -133,14 +134,18 @@ const hasBuild = buildIds !== '';
         </div>
         <div class="co" data-a="card">
           <div class="ph"><b data-bn="চেকআউট">Checkout</b><span>#1048</span></div>
-          <div class="amt" data-a="amt">৳1,300</div>
-          <div class="pays">
-            <div class="pc" data-a="pc" data-pc="bk" data-bn="মোবাইল ওয়ালেট">Mobile wallets</div>
-            <div class="pc" data-a="pc" data-bn="কার্ড">Cards</div>
-            <div class="pc" data-a="pc">Bangla QR</div>
+          <div class="amt" data-a="amt"><small data-bn="মোট · সরিষার মধু ×২">Total · Mustard honey ×2</small><b>৳1,300</b></div>
+          <p class="pw" data-a="pw" data-bn="পেমেন্ট মাধ্যম">Pay with</p>
+          <div class="pays" role="radiogroup" aria-label="Payment method" data-bn-aria-label="পেমেন্ট মাধ্যম">
+            <div class="pc" data-a="pc"><i class="rd" aria-hidden="true"></i><Logo k="sslcommerz" h="1.65cqw" label /></div>
+            <div class="pc pc-qr" data-a="pc" data-pc="pick"><i class="rd" aria-hidden="true"></i><Logo k="banglaqr" h="2.3cqw" /><span data-bn="বাংলা QR">Bangla QR</span></div>
+            <div class="pc" data-a="pc"><i class="rd" aria-hidden="true"></i><Logo k="easywallet" h="1.9cqw" /><span>Easy Wallet</span></div>
           </div>
-          <div class="gw" data-a="gw"><Lock {...icon} /><span data-bn="নিরাপদ পেমেন্ট:">Secured by</span><b class="gw-ssl">SSLCOMMERZ</b></div>
-          <div class="paid" data-a="paid"><Check {...icon} /><span data-bn="পেমেন্ট পাওয়া গেছে">Payment received</span></div>
+          <div class="pay-btn" data-a="paid">
+            <span class="pb1" data-bn="৳১,৩০০ পেমেন্ট করুন">Pay ৳1,300</span>
+            <span class="pb2"><Check {...icon} /><span data-bn="পেমেন্ট পাওয়া গেছে">Payment received</span></span>
+          </div>
+          <div class="gw" data-a="gw"><Lock {...icon} /><span data-bn="নিরাপদ পেমেন্ট:">Secured by</span><b>SSLCOMMERZ</b></div>
         </div>
       </div></Fragment>)}
     </div>
@@ -455,8 +460,6 @@ const hasBuild = buildIds !== '';
   .stage .sf-row { display: flex; align-items: center; justify-content: space-between; gap: 1cqw; }
   .stage .sf-row small { font-size: 1.65cqw; font-weight: 700; color: var(--color-ink); font-variant-numeric: tabular-nums; }
   .stage .add { padding: .55cqw 1.5cqw; border-radius: 99px; background: var(--ta); color: #fff; font-size: 1.35cqw; font-weight: 650; }
-  .stage .sf-pay { display: flex; gap: 1.2cqw; flex-wrap: wrap; margin-top: auto; }
-  .stage .mc { display: inline-flex; align-items: center; gap: .7cqw; height: 3.6cqw; padding: 0 1.4cqw; border-radius: .8cqw; background: #fff; box-shadow: 0 0 0 1px rgb(14 26 43 / .07); font-size: 1.45cqw; font-weight: 600; color: #4B5568; }
   .stage .hint { position: absolute; right: 4cqw; bottom: 2.6cqw; padding: 1cqw 2.2cqw; border-radius: 99px; background: var(--color-navy); color: #fff; font-size: 1.5cqw; font-weight: 600; white-space: nowrap; }
   @media (hover: hover) {
     .stage .store .sf-card:hover { transform: translateY(-.5cqw); box-shadow: 0 0 0 1px rgb(14 26 43 / .08), 0 1.6cqw 3cqw -1.6cqw rgb(14 26 43 / .3); }
@@ -477,7 +480,6 @@ const hasBuild = buildIds !== '';
   .stage .sk-line { height: 1.5cqw; width: 75%; margin: .2cqw 0; }
   .stage .sk-line.short { width: 32%; margin: 0; }
   .stage .sk-add { width: 6.4cqw; height: 2.8cqw; border-radius: 99px; }
-  .stage .sk-chip { width: 10cqw; height: 3.6cqw; }
 
   .stage .fly-layer { position: absolute; inset: 0; z-index: 5; pointer-events: none; }
   .stage .fly-layer img { position: absolute; left: 0; top: 0; opacity: 0; filter: drop-shadow(0 10px 12px rgb(7 11 36 / .28)); }
@@ -511,17 +513,35 @@ const hasBuild = buildIds !== '';
 
   /* ---------- Checkout (scene 3) ---------- */
   .stage .co { align-self: center; width: min(100%, 56cqw); margin-block: auto; background: #fff; border-radius: 1.6cqw; box-shadow: 0 0 0 1px #E6E8EE, 0 2cqw 4cqw -2cqw rgb(14 26 43 / .18); }
-  .stage .co .amt { padding: 2.8cqw 2.6cqw 2cqw; font-family: var(--font-display); font-size: 6cqw; font-weight: 750; letter-spacing: -.03em; line-height: 1; }
-  .stage .pays { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4cqw; padding: 0 2.6cqw; }
-  .stage .pc { display: flex; align-items: center; justify-content: center; gap: .8cqw; height: 6cqw; border-radius: 1cqw; border: .2cqw solid #E6E8EE; font-size: 1.55cqw; font-weight: 600; color: #4B5568; transition: background-color .3s, border-color .3s, color .3s; }
-  .stage .pc[data-on="1"] { border-color: #E2136E; background: #FDF0F6; color: #B00F57; }
-  /* the gateway: SSLCOMMERZ named on every checkout */
-  .stage .gw { display: flex; align-items: center; justify-content: center; gap: .9cqw; margin: 2.2cqw 2.6cqw 0; padding: 1.2cqw; border-radius: 1cqw; background: #F4F6FA; color: #6B7488; font-size: 1.45cqw; font-weight: 600; transition: background-color .35s, box-shadow .35s; }
-  .stage .gw svg { width: 1.7cqw; height: 1.7cqw; color: #0F7A58; }
-  .stage .gw-ssl { padding: .45cqw 1.1cqw; border-radius: .7cqw; background: var(--color-navy); color: #fff; font-family: var(--font-display); font-size: 1.4cqw; font-weight: 800; letter-spacing: .04em; }
-  .stage .gw[data-on="1"] { background: #EEF3FC; box-shadow: inset 0 0 0 .2cqw rgb(42 93 168 / .35); }
-  .stage .paid { display: flex; align-items: center; justify-content: center; gap: .8cqw; margin: 1.6cqw 2.6cqw 2.6cqw; padding: 1.5cqw; border-radius: 1cqw; background: #E2F6EE; color: #0F7A58; font-size: 1.65cqw; font-weight: 650; }
-  .stage .paid svg { width: 2cqw; height: 2cqw; }
+  /* Checkout card (redesigned 2026-12-07, user: "improve this UI"). Reads as a real checkout, top to
+     bottom: what you pay (labelled total) → how ("Pay with", radio options) → the pay button, which
+     turns into "Payment received" → a quiet "Secured by SSLCOMMERZ" text line (no logo: SSLCOMMERZ is also an option above). The secured line used to be
+     a bordered box the same shape as the options and read as a fourth choice. The picked option and
+     the button take the store's theme colour (--ta), so they follow the theme rotation. Uniform thin
+     borders only. */
+  .stage .co .amt { display: grid; gap: .7cqw; padding: 2cqw 2.6cqw 1.8cqw; }
+  .stage .co .amt small { font-size: 1.35cqw; color: #6B7385; }
+  .stage .co .amt b { font-family: var(--font-display); font-size: 4.4cqw; font-weight: 750; letter-spacing: -.03em; line-height: 1; }
+  .stage .pw { margin: 0 2.6cqw 1cqw; font-size: 1.3cqw; font-weight: 600; color: #6B7385; }
+  /* three options in one row (user, 2026-12-07): SSLCOMMERZ · Bangla QR (picked) · Easy Wallet */
+  .stage .pays { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1cqw; padding: 0 2.6cqw; }
+  .stage .pc { display: flex; align-items: center; gap: .7cqw; height: 4.8cqw; padding: 0 1.1cqw; white-space: nowrap; border-radius: 1cqw; border: 1px solid #E3E6EC; background: #fff; font-size: 1.35cqw; font-weight: 600; color: #3E4757; transition: background-color .3s, border-color .3s; }
+  .stage .pc .rd { flex: none; width: 1.7cqw; height: 1.7cqw; margin-right: .3cqw; border-radius: 50%; border: 1px solid #C9CED8; background: #fff; transition: border-color .3s, box-shadow .3s; }
+  .stage .pc[data-on="1"] { border-color: var(--ta, #1E6B43); background: color-mix(in srgb, var(--ta, #1E6B43) 6%, #fff); }
+  .stage .pc[data-on="1"] .rd { border-color: var(--ta, #1E6B43); box-shadow: inset 0 0 0 .4cqw #fff; background: var(--ta, #1E6B43); }
+  /* pay button: theme colour → green "Payment received" (the two labels share one cell) */
+  .stage .pay-btn { display: grid; margin: 2cqw 2.6cqw 0; height: 5cqw; border-radius: 1cqw; background: var(--ta, #1E6B43); color: #fff; font-size: 1.6cqw; font-weight: 650; transition: background-color .35s, color .35s; }
+  .stage .pay-btn > span { grid-area: 1 / 1; display: flex; align-items: center; justify-content: center; gap: .8cqw; transition: opacity .25s, transform .35s var(--ease-out-expo); }
+  .stage .pay-btn svg { width: 1.9cqw; height: 1.9cqw; }
+  .stage .pay-btn .pb2 { opacity: 0; transform: translateY(40%); }
+  .stage .pay-btn[data-on="1"] { background: #E2F6EE; color: #0F7A58; }
+  .stage .pay-btn[data-on="1"] .pb1 { opacity: 0; transform: translateY(-40%); }
+  .stage .pay-btn[data-on="1"] .pb2 { opacity: 1; transform: none; }
+  /* secured line: plain text under the button, not a box */
+  .stage .gw { display: flex; align-items: center; justify-content: center; gap: .7cqw; margin: 1.4cqw 2.6cqw 2.2cqw; font-size: 1.3cqw; font-weight: 500; color: #8A92A3; transition: color .35s; }
+  .stage .gw svg { width: 1.5cqw; height: 1.5cqw; color: #8A92A3; transition: color .35s; }
+  .stage .gw b { font-weight: 700; letter-spacing: .02em; color: #6B7385; transition: color .35s; }
+  .stage .gw[data-on="1"], .stage .gw[data-on="1"] svg, .stage .gw[data-on="1"] b { color: #0F7A58; }
   .stage .co-wrap { padding-left: 6cqw; }
 
   /* ======================= Phone screens (cqw = phone width) ======================= */
@@ -597,9 +617,10 @@ const hasBuild = buildIds !== '';
   .stage .ps-trk .ph b { font-size: 6cqw; }
   .stage .m-order { display: flex; justify-content: space-between; align-items: baseline; margin: 5cqw 5cqw 0; padding: 4cqw; border-radius: 3cqw; background: #F4F5F8; font-size: 4.2cqw; color: #4B5568; }
   .stage .m-order b { font-size: 5cqw; color: var(--color-ink); font-variant-numeric: tabular-nums; }
-  .stage .tl-wrap { position: relative; padding: 9cqw 5cqw 0 6cqw; }
-  .stage .tl { display: grid; gap: 14cqw; }
-  .stage .tl-line { position: absolute; left: calc(6cqw + 2.8cqw - .35cqw); top: calc(9cqw + 2.8cqw); height: calc(3 * (5.6cqw + 14cqw)); width: .7cqw; background: #E9EBF0; }
+  /* audit 2026-12-07: steps spread down the screen (the bottom ~45% of the phone was blank) */
+  .stage .tl-wrap { position: relative; padding: 12cqw 5cqw 0 6cqw; }
+  .stage .tl { display: grid; gap: 24cqw; }
+  .stage .tl-line { position: absolute; left: calc(6cqw + 2.8cqw - .35cqw); top: calc(12cqw + 2.8cqw); height: calc(3 * (5.6cqw + 24cqw)); width: .7cqw; background: #E9EBF0; }
   .stage .tl-line i { display: block; height: 100%; background: var(--color-mint); transform-origin: top; transform: scaleY(0); }
   .stage .tl li { position: relative; display: flex; align-items: center; gap: 4cqw; height: 5.6cqw; font-size: 5cqw; font-weight: 600; color: #9AA1B0; transition: color .3s; }
   .stage .tl li i { width: 5.6cqw; height: 5.6cqw; border-radius: 50%; border: .9cqw solid #D8DCE4; background: #fff; flex: none; transition: background-color .3s, border-color .3s; }

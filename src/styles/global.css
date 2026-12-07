@@ -1,7 +1,9 @@
 @import "tailwindcss";
 
 /* Brand typography (product-team file): Bricolage Grotesque + Hind Siliguri. Self-hosted. */
-@import "@fontsource-variable/bricolage-grotesque/standard.css"; /* wght 200–800, wdth 75–100, opsz 12–96 */
+/* weight axis only (2026-12-07, load speed): the "standard" file also carried wdth + opsz axes the page
+   never sets, at 3× the size (latin 131K → 41K) */
+@import "@fontsource-variable/bricolage-grotesque/wght.css"; /* wght 200–800 */
 @import "@fontsource/hind-siliguri/bengali-400.css";
 @import "@fontsource/hind-siliguri/bengali-500.css";
 @import "@fontsource/hind-siliguri/bengali-600.css";
@@ -20,6 +22,16 @@
   src: url(/fonts/sora-latin-ext-700-normal.woff2) format("woff2");
   unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
 }
+
+/* "Hind Taka": Hind Siliguri cut down to ৳, the header toggle's বাং and the AI writer's বাংলা option (~2.7K per weight, made with
+   pyftsubset, 2026-12-07). English pages show ৳ in every price; without this the full Bengali files
+   (~72K × 4 weights) loaded on English visits just for that one sign. The English stacks below list
+   Hind Taka instead of Hind Siliguri, so an English visit never downloads the full Bangla files; the
+   Bangla stacks (:root:lang(bn)) put Hind Siliguri first. */
+@font-face { font-family: "Hind Taka"; font-style: normal; font-weight: 400; font-display: swap; src: url(/fonts/hind-taka-400.woff2) format("woff2"); unicode-range: U+0982, U+09AC, U+09B2, U+09BE, U+09F3; }
+@font-face { font-family: "Hind Taka"; font-style: normal; font-weight: 500; font-display: swap; src: url(/fonts/hind-taka-500.woff2) format("woff2"); unicode-range: U+0982, U+09AC, U+09B2, U+09BE, U+09F3; }
+@font-face { font-family: "Hind Taka"; font-style: normal; font-weight: 600; font-display: swap; src: url(/fonts/hind-taka-600.woff2) format("woff2"); unicode-range: U+0982, U+09AC, U+09B2, U+09BE, U+09F3; }
+@font-face { font-family: "Hind Taka"; font-style: normal; font-weight: 700; font-display: swap; src: url(/fonts/hind-taka-700.woff2) format("woff2"); unicode-range: U+0982, U+09AC, U+09B2, U+09BE, U+09F3; }
 
 /* ---------- Design tokens (docs/03-phase01-art-direction.md) ---------- */
 @theme {
@@ -41,10 +53,10 @@
   --color-mango-h: #ffc34f;
   --color-mint: #19c28f;
 
-  --font-display: "Sora Display", "Hind Siliguri", system-ui, sans-serif; /* titles: Sora (user, 2026-11-10; was Bricolage Grotesque) */
-  --font-sans: "Bricolage Grotesque Variable", "Hind Siliguri", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Sora Display", "Hind Taka", system-ui, sans-serif; /* titles: Sora (user, 2026-11-10; was Bricolage Grotesque) */
+  --font-sans: "Bricolage Grotesque Variable", "Hind Taka", system-ui, -apple-system, "Segoe UI", sans-serif;
   /* Product mocks: the merchant's store uses its own (system) type, not ours */
-  --font-ui: system-ui, -apple-system, "Segoe UI", Roboto, "Hind Siliguri", sans-serif;
+  --font-ui: system-ui, -apple-system, "Segoe UI", Roboto, "Hind Taka", sans-serif;
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --container-page: 1240px;

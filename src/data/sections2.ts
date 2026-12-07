@@ -79,7 +79,7 @@ export const connRows = [
   },
   {
     id: 'ssl', logos: [] as const, name: 'SSLCOMMERZ', on: false,
-    s: { en: 'Accept cards, mobile wallets and Bangla QR.', bn: 'কার্ড, মোবাইল ওয়ালেট ও বাংলা QR-এ পেমেন্ট নিন।' },
+    s: { en: 'Accept Bangla QR, cards and mobile wallets.', bn: 'বাংলা QR, কার্ড ও মোবাইল ওয়ালেটে পেমেন্ট নিন।' },
   },
 ];
 
@@ -252,7 +252,7 @@ export const faqs = [
   },
   {
     q: { en: 'How do customers pay?', bn: 'কাস্টমার কীভাবে পেমেন্ট করবে?' },
-    a: { en: 'Through SSLCOMMERZ: Visa, Mastercard, mobile wallets like bKash and Bangla QR, 36+ channels in total.', bn: 'SSLCOMMERZ-এর মাধ্যমে: ভিসা, মাস্টারকার্ড, বিকাশের মতো মোবাইল ওয়ালেট ও বাংলা QR সহ মোট ৩৬+ চ্যানেল।' },
+    a: { en: 'Through SSLCOMMERZ: Visa, Mastercard, mobile wallets like bKash and Bangla QR, 36+ channels in total. Bangla QR is the national QR standard set by Bangladesh Bank, so one code is scanned straight from a supporting bank or MFS app.', bn: 'SSLCOMMERZ-এর মাধ্যমে: ভিসা, মাস্টারকার্ড, বিকাশের মতো মোবাইল ওয়ালেট ও বাংলা QR সহ মোট ৩৬+ চ্যানেল। বাংলা QR হলো বাংলাদেশ ব্যাংকের জাতীয় QR স্ট্যান্ডার্ড — একটি কোডই কাস্টমারের ব্যাংক বা MFS অ্যাপ থেকে স্ক্যান করা যায়।' },
   },
   {
     q: { en: 'Is there a free trial?', bn: 'ফ্রি ট্রায়াল আছে কি?' },

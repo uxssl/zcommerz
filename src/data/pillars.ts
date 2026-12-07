@@ -71,7 +71,8 @@ export const pillarItems: Record<'build' | 'sell' | 'manage' | 'grow', Item[]> =
     { en: 'Online business and themes', bn: 'অনলাইন বিজনেস ও থিম' },
     { en: 'Facebook page', bn: 'ফেসবুক পেজ' },
     { en: 'Daraz and WhatsApp', bn: 'দারাজ ও হোয়াটসঅ্যাপ' },
-    { en: '36+ payment channels', bn: '৩৬+ পেমেন্ট চ্যানেল' },
+    // Bangla QR named here (stakeholder focus, 2026-12-07); it is one of the 36+, not on top of them
+    { en: '36+ payment channels, including Bangla\u00A0QR', bn: 'বাংলা QR সহ ৩৬+ পেমেন্ট চ্যানেল' },
     { en: 'Pathao and eCourier', bn: 'পাঠাও ও ই-কুরিয়ার' },
   ],
   manage: [

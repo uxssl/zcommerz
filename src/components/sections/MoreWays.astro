@@ -23,7 +23,8 @@ const rows = pick ? pick.map((i) => moreRows[i]) : moreRows;
 <section id="more" class:list={['sec', 'more-sec', still && 'is-still']} aria-labelledby="more-title">
   <div class="page more">
     <figure class="shot" data-more-shot data-still={still ? '' : undefined}>
-      <img src="/images/merchant.jpg" width="1800" height="1200" loading="lazy" decoding="async"
+      <img src="/images/merchant-1400.webp" srcset="/images/merchant-800.webp 800w, /images/merchant-1400.webp 1400w, /images/merchant-1800.webp 1800w"
+        sizes="(min-width: 1000px) 900px, 100vw" width="1800" height="1200" loading="lazy" decoding="async"
         alt="A Bangladeshi entrepreneur at her desk, packing orders beside a rail of clothing"
         data-bn-alt="নিজের ডেস্কে বসে অর্ডার প্যাক করছেন একজন বাংলাদেশি উদ্যোক্তা"
         data-more-img />

@@ -25,13 +25,18 @@ export interface SceneCtx {
 export type SceneBuilder = (ctx: SceneCtx) => gsap.core.Timeline;
 
 interface Options {
-  duration: number; // ms per scene
+  duration: number; // ms per scene, at speed 1 (the length the scene timelines are written for)
   builders: SceneBuilder[];
+  /** Playback rate for every scene timeline; the scene slot shrinks to duration / speed */
+  speed?: number;
+  /** ms into the first scene where the first play starts (skips a quiet opening on the resting scene) */
+  firstFrom?: number;
 }
 
 const ANIMATED = 'transform,translate,rotate,scale,opacity,visibility,clipPath,strokeDashoffset,zIndex';
 
-export function createTour(root: HTMLElement, { duration, builders }: Options) {
+export function createTour(root: HTMLElement, { duration: base, builders, speed = 1, firstFrom = 0 }: Options) {
+  const duration = base / speed; // real-time ms per scene
   const stage = root.querySelector<HTMLElement>('[data-tour-stage]')!;
   // A stage may carry only some of the scenes (data-scenes="1,2,3"); builders are indexed by scene id
   const ids = stage.dataset.scenes ? stage.dataset.scenes.split(',').map(Number) : builders.map((_, i) => i);
@@ -97,6 +102,7 @@ export function createTour(root: HTMLElement, { duration, builders }: Options) {
 
     const q = (key: string) => next.flatMap((el) => Array.from(el.querySelectorAll<HTMLElement>(`[data-a="${key}"]`)));
     tl = scenes[i]({ els: next, q, stage });
+    tl.timeScale(speed);
 
     if (prev && animate && !reduce) {
       // Scenes marked data-enter="wipe" arrive through a mask over the previous one
@@ -150,8 +156,15 @@ export function createTour(root: HTMLElement, { duration, builders }: Options) {
   function start() {
     if (state.started || !state.ready || !state.inView) return;
     state.started = true;
-    // Parked on the resting (final) frame: play the scene from its beginning
-    if (!reduce && tl && tl.progress() === 1) tl.progress(0);
+    // Parked on the resting (final) frame: play the scene from its beginning, or from firstFrom
+    // (the opening of the resting scene only re-reveals what is already on screen)
+    if (!reduce && tl && tl.progress() === 1) {
+      tl.progress(0);
+      if (firstFrom) {
+        tl.time(firstFrom / 1000, false);
+        state.elapsed = firstFrom / speed;
+      }
+    }
     sync();
   }
 

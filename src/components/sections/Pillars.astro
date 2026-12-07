@@ -2,86 +2,115 @@
 /**
  * Section after the hero on / — a one-glance map of what ZCOMMERZ does: Build · Sell · Manage · Grow.
  * Deliberately no product mockups: the hero already shows the product, and each capability has
- * its own section further down. Each card carries the verb (hero's mango underline), the full
- * product-team tool list (PRO marked) and a link to the section that shows it. The one-line
- * promise under each verb was removed 2026-11-10 at the user's request (pillarRows[].line kept, unused).
- * The title/intro/CTA header was removed 2026-11-10 at the user's request (pillarsTitle/pillarsIntro data kept, unused).
- * The Phase 3 tabbed showcase was replaced 2026-11-10 because every tab repeated another section.
+ * its own section further down. Each card carries an icon + verb, the full product-team tool list
+ * (PRO marked) and a link to the section that shows it.
+ * History (2026-12-07): outlined boxes "did not give a modern vibe" → hairline panel → journey track
+ * → navy panel ("too much focus" under the hero) → pale tinted panel → step numbers swapped for line
+ * icons ("remove 1,2,3,4, make it more modern") → a bento of white cards in a pale tray ("improve"),
+ * then "too much box" → open columns → "column gula card koro": four white cards straight on the page
+ * (1px edge, faint shadow, no tray; user: "white card koro"), icon and verb on one line, checked tool lists; on hover the card
+ * lifts and the icon fills blue; the whole card is the link. 4 across from 1100px, 2×2 below (phones stay two per row, user
+ * 2026-11-12). Kept quieter than the hero: no dark ground, no colour beyond the brand blue.
+ * Earlier: the one-line promise under each verb and the title/intro/CTA header were removed
+ * 2026-11-10 at the user's request (pillarRows[].line, pillarsTitle/pillarsIntro kept, unused).
  * /old keeps PillarsV1.
  */
-import { ArrowDownRight } from '@lucide/astro';
+import { ArrowDownRight, Check, PanelsTopLeft, ShoppingBag, LayoutDashboard, TrendingUp } from '@lucide/astro';
 import { pillarRows, pillarItems, pillarMore } from '../../data/pillars';
+const icons = { build: PanelsTopLeft, sell: ShoppingBag, manage: LayoutDashboard, grow: TrendingUp };
 ---
 <section id="pillars" class="sec pillars" aria-label="What ZCOMMERZ does">
   <div class="page">
-    <ol class="map" data-sr data-sr-stagger>
-      {pillarRows.map((r) => (
-        <li class="col">
-          <h3 class="verb">
-            <span data-bn={r.verb.bn}>{r.verb.en}</span>
-            <svg class="stroke" viewBox="0 0 300 18" preserveAspectRatio="none" aria-hidden="true"><path d="M3 12.5C60 6 150 4 297 8.5" /></svg>
-          </h3>
-          <ul class="tools">
-            {pillarItems[r.id].map((it) => <li><span data-bn={it.bn}>{it.en}</span>{it.pro && <em>PRO</em>}</li>)}
-          </ul>
-          <a class="go" href={r.href}><span data-bn={pillarMore[r.id].bn}>{pillarMore[r.id].en}</span><ArrowDownRight size={16} stroke-width={2} aria-hidden="true" /></a>
-        </li>
-      ))}
+    <ol class="tray" data-sr data-sr-stagger>
+      {pillarRows.map((r) => {
+        const Icon = icons[r.id];
+        return (
+          <li class="card">
+            <div class="head">
+              <span class="ico" aria-hidden="true"><Icon size={20} stroke-width={1.75} /></span>
+              <h3 class="verb" data-bn={r.verb.bn}>{r.verb.en}</h3>
+            </div>
+            <ul class="tools">
+              {pillarItems[r.id].map((it) => (
+                <li>
+                  <Check class="ck" size={15} stroke-width={2.4} aria-hidden="true" />
+                  <span data-bn={it.bn}>{it.en}</span>{it.pro && <em>PRO</em>}
+                </li>
+              ))}
+            </ul>
+            <a class="go" href={r.href}><span data-bn={pillarMore[r.id].bn}>{pillarMore[r.id].en}</span><ArrowDownRight size={16} stroke-width={2} aria-hidden="true" /></a>
+          </li>
+        );
+      })}
     </ol>
   </div>
 </section>
 
 <style>
-  /* equal space above and below the cards: the hero's stats strip already leaves 40px under it
-     (.proof margin-bottom), so the top padding tops that up to one --sec-y */
-  /* tight to the hero (user, 2026-11-12: "reduce this spacing"): the hero's 40px under its logo row is
-     the only gap now (was 82px desktop / 58px phone) */
+  /* tight to the hero (user, 2026-11-12): the hero's 40px under its logo row is the only gap */
   .pillars { padding: 0 0 var(--sec-y); background: var(--color-paper); }
 
-  /* ---------- The map: four outline cards (border only, no shadow) ---------- */
-  .map { display: grid; gap: 16px; }
-  @media (min-width: 680px) { .map { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; } }
-  @media (min-width: 1100px) { .map { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  /* ---------- four soft cards straight on the page: no outer tray (the tray + white cards read as
+     "too much box"), so each card is one layer: white, a 1px edge, a faint shadow (user: "white card koro") ---------- */
+  .tray { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  @media (min-width: 1100px) { .tray { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; } }
 
-  .col { position: relative; display: flex; flex-direction: column; gap: 12px; padding: 24px 22px 26px; border: 1px solid var(--color-rule); border-radius: 16px; background: var(--color-paper); transition: border-color .25s ease; }
-  @media (min-width: 1100px) { .col { padding: 28px clamp(20px, 1.8vw, 28px) 30px; } }
-  .col:hover { border-color: #c9cfdb; }
-
-  .verb { position: relative; width: fit-content; font-family: var(--font-display); font-weight: 800; font-size: clamp(2.2rem, 1.6rem + 1.6vw, 3rem); line-height: 1; letter-spacing: -0.04em; }
-  :global(:lang(bn)) .verb { font-weight: 700; letter-spacing: 0; line-height: 1.15; }
-  /* shorter and thinner underline (user, 2026-11-10): ~55% of the word, 3px stroke */
-  .stroke { position: absolute; left: 0; bottom: -.14em; height: .12em; width: 55%; min-width: 1.6em; overflow: visible; }
-  .stroke path { fill: none; stroke: var(--color-mango); stroke-width: 3; stroke-linecap: round; vector-effect: non-scaling-stroke; stroke-dasharray: 320; stroke-dashoffset: 0; }
-
-  .tools { display: grid; gap: 8px; margin-top: 18px; }
-  .tools li { display: flex; align-items: center; gap: 8px; font-size: .9rem; color: var(--color-ink-2); }
-  .tools li::before { content: ""; flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--color-mango); }
-  em { font-style: normal; padding: 1px 5px; border-radius: 4px; background: var(--color-ink); color: #fff; font-size: .58rem; font-weight: 800; letter-spacing: .04em; }
-
-  .go { display: inline-flex; align-items: center; gap: 6px; margin-top: auto; padding-top: 14px; font-size: .9rem; font-weight: 650; color: var(--color-blue); width: fit-content; }
-  .go :global(svg) { transition: transform .3s var(--ease-out-expo); }
-  .go:hover { text-decoration: underline; text-underline-offset: 3px; }
-  .go:hover :global(svg) { transform: translate(2px, 2px); }
-  .go:focus-visible { outline: 2px solid var(--color-blue); outline-offset: 3px; border-radius: 4px; }
-
-  /* hovering a column redraws its underline */
-  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-    .col:hover .stroke path { animation: redraw .7s var(--ease-out-expo); }
+  .card {
+    position: relative; display: flex; flex-direction: column;
+    padding: 24px 22px 22px; border-radius: 20px;
+    background: #fff; border: 1px solid #e6e9f0; box-shadow: 0 1px 2px rgb(14 26 43 / .04), 0 6px 20px -14px rgb(14 26 43 / .12);
+    transition: background-color .3s ease, border-color .3s ease, box-shadow .4s ease, transform .4s var(--ease-out-expo);
   }
-  @keyframes redraw { from { stroke-dashoffset: 320; } to { stroke-dashoffset: 0; } }
+  @media (min-width: 1100px) { .card { padding: 26px clamp(18px, 1.6vw, 26px) 24px; } }
 
-  /* phones: two cards per row (user, 2026-11-12), so each card is ~160px wide: tighter padding
-     and type, list items wrap with the dot pinned to the first line */
+  /* icon and verb share one line */
+  .head { display: flex; align-items: center; gap: 12px; }
+  .ico {
+    flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px;
+    background: #edf2fa; border: 1px solid #edf2fa; color: var(--color-blue);
+    transition: background-color .3s ease, border-color .3s ease, color .3s ease;
+  }
+  .verb { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.35rem, 1.1rem + .6vw, 1.65rem); line-height: 1.1; letter-spacing: -.03em; color: var(--color-ink); }
+  :global(:lang(bn)) .verb { letter-spacing: 0; line-height: 1.25; }
+
+  /* checked tool list */
+  .tools { margin-top: 20px; display: grid; gap: 2px; }
+  .tools li { display: flex; align-items: flex-start; gap: 10px; padding: 5px 0; font-size: .94rem; line-height: 1.4; color: var(--color-ink-2); }
+  .tools :global(.ck) { flex: none; margin-top: 3px; color: var(--color-blue); }
+  @media (min-width: 1100px) { .tools li { font-size: .92rem; gap: 9px; } }
+  em { flex: none; align-self: center; font-style: normal; padding: 2px 6px; border-radius: 5px; background: var(--color-ink); color: #fff; font-size: .56rem; font-weight: 800; letter-spacing: .05em; line-height: 1.3; }
+
+  /* the link sits at the foot; its hit area covers the whole card */
+  .go { display: inline-flex; align-items: center; gap: 6px; margin-top: auto; padding-top: 22px; width: fit-content; font-size: .9rem; font-weight: 650; color: var(--color-blue); }
+  .go :global(svg) { flex: none; transition: transform .3s var(--ease-out-expo); }
+  .go::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+
+  @media (hover: hover) {
+    .card:hover { border-color: #d6dce8; box-shadow: 0 18px 40px -20px rgb(14 26 43 / .28); transform: translateY(-2px); }
+    .card:hover .ico { background: var(--color-blue); border-color: var(--color-blue); color: #fff; }
+    .card:hover .go :global(svg) { transform: translate(2px, 2px); }
+    .card:hover .go span { text-decoration: underline; text-underline-offset: 3px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .card:hover { transform: none; } }
+  .go:focus-visible { outline: none; }
+  .card:has(.go:focus-visible) { outline: 2px solid var(--color-blue); outline-offset: 2px; }
+
+  /* phones: two per row, each ~160px wide: compact header, no check marks (they cost text width) */
   @media (max-width: 679.98px) {
-    .map { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-    .col { gap: 8px; padding: 16px 14px 18px; border-radius: 14px; }
-    .verb { font-size: clamp(1.45rem, 1rem + 2.4vw, 1.9rem); }
-    .tools { gap: 7px; margin-top: 12px; }
-    .tools li { align-items: flex-start; flex-wrap: wrap; gap: 3px 7px; font-size: .78rem; line-height: 1.35; }
-    .tools li::before { width: 5px; height: 5px; margin-top: .45em; }
-    .tools li span { flex: 1 1 0; min-width: 0; }
-    /* a wrapped link keeps its arrow on the last line (never orphaned on a line of its own) */
-    .go { align-items: flex-end; gap: 4px; padding-top: 10px; font-size: .78rem; line-height: 1.3; }
-    .go :global(svg) { flex: none; width: 14px; height: 14px; margin-bottom: 1px; }
+    .tray { gap: 8px; }
+    .card { padding: 16px 14px; border-radius: 16px; }
+    .head { gap: 8px; }
+    .ico { width: 32px; height: 32px; border-radius: 10px; }
+    .ico :global(svg) { width: 16px; height: 16px; }
+    .verb { font-size: clamp(1.15rem, .95rem + 1.2vw, 1.35rem); }
+    .tools { margin-top: 12px; gap: 0; }
+    .tools li { padding: 4px 0; font-size: .78rem; gap: 6px; }
+    .tools :global(.ck) { display: none; }
+    .tools li em { font-size: .5rem; padding: 1px 4px; }
+    /* inline flow; the text reserves the arrow's room at its end (inline padding travels with the
+       last word), so a wrapped link never leaves the arrow alone on a new line */
+    .go { display: block; padding-top: 14px; font-size: .78rem; line-height: 1.3; }
+    .go span { padding-right: 18px; }
+    .go :global(svg) { display: inline; width: 14px; height: 14px; margin-left: -14px; vertical-align: -2px; }
   }
 </style>
